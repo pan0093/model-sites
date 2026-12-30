@@ -1,0 +1,31 @@
+#statRow{grid-template-columns:repeat(7,minmax(0,1fr))}
+#statRow .stat[data-k="已配置缺投放"]{border-left-color:var(--new-ink)}
+#statRow .stat.on[data-k="已配置缺投放"],.pill.p-await{color:var(--new-ink);background:var(--new-fill)}
+#statRow .stat.on[data-k="已配置缺投放"]{outline-color:var(--new-ink)}
+#statRow .stat.on[data-k="已配置缺投放"] .k{color:inherit}
+#checkBody .assigned{white-space:normal;max-width:200px;overflow-wrap:anywhere;color:var(--new-ink);font-weight:500}
+#wayPicker{margin:12px 0}
+.wp-head,.wp-bar{display:flex;align-items:center;gap:6px}
+.wp-head{justify-content:space-between;min-height:23px;color:var(--ink-2);font-size:12px}
+#dwWays{display:flex;gap:5px;flex-wrap:wrap;max-height:108px;overflow:auto}
+#dwWays:not(:empty){margin-top:6px}
+#dwWays button{display:flex;align-items:center;gap:7px;background:var(--chip);border:1px solid var(--line);color:var(--ink);font-size:12px;line-height:1.45;padding:3px 7px;text-align:left;border-radius:5px;overflow-wrap:anywhere;max-width:100%;cursor:pointer}
+#dwWays button span{opacity:.75;font-size:14px}
+#dwWays button:hover{border-color:var(--brand-2)}
+#dwWays button.wp-custom{color:var(--new-ink);background:var(--new-fill);border-color:var(--new-line)}
+.wp-bar{margin:7px 0 6px}
+.wp-bar .field{width:0;min-width:0;flex:1}
+.wp-bar .btn{white-space:nowrap}
+#dwOptions{max-height:clamp(138px,26vh,292px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:var(--r)}
+#dwOptions label{display:grid;grid-template-columns:17px 1fr auto;gap:7px;align-items:center;min-height:32px;padding:5px 8px;font-size:12px;line-height:1.45;border-bottom:1px solid var(--line-2);cursor:pointer;overflow-wrap:anywhere}
+#dwOptions label:last-child{border-bottom:0}
+#dwOptions label:hover{background:var(--head)}
+#dwOptions label:has(:checked){background:var(--chip)}
+#dwOptions input{margin:0;accent-color:var(--brand-2)}
+#dwOptions small,#dwOptions>div{color:var(--ink-2);font-size:12px}
+#dwOptions>div{padding:10px}
+#dwWayError{display:block;margin:4px 0;color:var(--warn);font-size:12px}
+#drawer .drawer-b{min-height:0}
+#drawer .dw-target{overflow-wrap:anywhere}
+@media(max-width:920px){#statRow{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}}
+@media(max-width:540px){#statRow{grid-template-columns:repeat(3,minmax(0,1fr))}}

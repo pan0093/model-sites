@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>资源循环 · Partopia</title><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="../review.css">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'"><script src="../viewer.js"></script></head><body>
+<header><div class="brand"><svg width="31" height="31" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="9" fill="#14645e"/><path d="M7.5 16a8.5 8.5 0 0 1 15-5L25 14m0 0V7m0 7h-7M24.5 16a8.5 8.5 0 0 1-15 5L7 18m0 0v7m0-7h7" stroke="white" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>Partopia</div><span class="crumb">资源投放管理</span><strong>资源循环</strong><span id="meta"></span><span class="spacer"></span><button class="button" data-open-review>标注</button><details class="export"><summary>导出明细 ↓</summary><div><a href="#local" data-local>风险与缺口</a><a href="#local" data-local>资源清单</a><a href="#local" data-local>操作与路径</a></div></details></header>
+<main><div class="title"><h1>资源循环核查</h1><span class="tag">部分核查</span><span id="status" role="status">正在读取核查快照…</span></div>
+<section id="stats" data-note="筛查统计与风险切换"></section>
+<nav id="nav" data-note="核查视图"><button data-tab="issues">异常与缺口</button><button data-tab="all">全部资源</button><button data-tab="coverage">覆盖情况</button><span class="spacer"></span><span>逐项确认独立保存 · 不直接修改配置或看板</span></nav>
+<div id="desk">
+<section class="left" data-note="筛查结果与检索">
+<div class="tools"><input type="search" aria-label="搜索资源" id="q" placeholder="搜索名称、ID 或系统"><select id="filter" aria-label="筛选"></select></div>
+<div id="list" tabindex="0"></div><div id="page"></div>
+</section>
+<section id="detail" data-note="上下游路径与证据"></section></div>
+<section id="coverage" hidden data-note="分模块覆盖情况"></section>
+</main>
+<dialog id="resolve"><form id="resolution"><h2>确认本项冲突</h2><div class="hint" id="scope"></div>
+<label>处理方式<select id="verdict" required><option value="">请选择</option><option>保留原配置</option><option>接受本次代码依据</option></select></label>
+<p class="hint">接受后仅解除本项循环限制，其余核查条件照常生效。此操作不写游戏表，不替换原核查记录。</p>
+<label>确认人<input id="reviewer" required maxlength="60"></label>
+<label>确认理由<textarea id="reasonText" rows="3" required maxlength="500"></textarea></label>
+<p role="alert" id="problem"></p><div class="head"><button type="button" class="button" id="cancel">取消</button><span class="spacer"></span><button type="submit" class="button primary" id="commit">仅确认此项</button></div>
+</form></dialog>
+<script src="app.js" defer></script><script src="../review.js" defer></script></body></html>

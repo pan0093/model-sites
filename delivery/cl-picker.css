@@ -1,0 +1,87 @@
+/* 资源核查 · 检查最新配置 局部样式（自包含，沿用三配色变量，不覆盖公共类） */
+
+/* 首屏行 */
+.clp-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.clp-latest {
+  display: inline-flex; align-items: baseline; gap: 5px; font-size: 12px; color: var(--ink-2);
+  background: var(--chip); border: 1px solid var(--line); border-radius: 10px; padding: 2px 9px;
+}
+.clp-latest-v { color: var(--ink); font-family: Consolas, monospace; font-variant-numeric: tabular-nums; }
+.clp-bar[aria-busy="true"] .clp-latest { opacity: .6; }
+
+/* 弹窗 */
+.clp-dlg {
+  width: min(1180px, 94vw); max-width: 94vw; max-height: 88dvh; padding: 0; border: 1px solid var(--line);
+  border-radius: var(--r); background: var(--panel); color: var(--ink); box-shadow: 0 10px 32px rgba(11, 37, 64, .26);
+}
+.clp-dlg[open] { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto; }
+.clp-dlg::backdrop { background: rgba(18, 34, 52, .32); }
+
+.clp-h {
+  display: flex; align-items: center; gap: 10px; padding: 8px 12px;
+  background: var(--head); border-bottom: 1px solid var(--line);
+}
+.clp-title { font-size: 14px; }
+.clp-h-latest { font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.clp-h-latest::before { content: "最新 CL "; }
+.clp-x { margin-left: auto; line-height: 1.2; }
+
+.clp-ops {
+  display: flex; align-items: center; gap: 8px; padding: 8px 12px;
+  border-bottom: 1px dashed var(--line);
+}
+.clp-count { margin-left: auto; font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+/* 列表 */
+.clp-body { overflow: auto; min-height: 64px; }
+.clp-t { width: 100%; border-collapse: collapse; }
+.clp-t th, .clp-t td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line-2); vertical-align: top; }
+.clp-t thead th {
+  background: var(--head); color: var(--ink-2); font-weight: 600; white-space: nowrap;
+  border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 2;
+}
+.clp-t tbody tr:hover > td { background: var(--chip); }
+.clp-t tbody tr:has(input:checked) > td { background: var(--chip); }
+
+.clp-c-pick { width: 1%; white-space: nowrap; }
+.clp-pick { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.clp-cl { font-family: Consolas, monospace; font-weight: 600; font-variant-numeric: tabular-nums; }
+.clp-c-user { white-space: nowrap; }
+.clp-c-time { white-space: nowrap; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.clp-c-desc { min-width: 220px; overflow-wrap: anywhere; }
+.clp-c-files { width: 230px; font-size: 12px; color: var(--ink-2); }
+.clp-files-list { margin: 0; padding-left: 15px; }
+.clp-files-list li { margin: 1px 0; overflow-wrap: anywhere; }
+.clp-files summary { cursor: pointer; color: var(--brand-2); font-weight: 600; width: fit-content; }
+.clp-files[open] summary { margin-bottom: 3px; }
+.clp-dash { color: var(--ink-2); }
+
+.clp-state { margin: 0; padding: 20px; text-align: center; color: var(--ink-2); }
+.clp-err { margin: 0; padding: 8px 12px; color: var(--bad); border-top: 1px solid var(--line); }
+.clp-err[hidden] { display: none; }
+
+.clp-f {
+  display: flex; justify-content: flex-end; gap: 8px; padding: 10px 12px;
+  background: var(--head); border-top: 1px solid var(--line);
+}
+
+.clp-dlg button:focus-visible, .clp-dlg summary:focus-visible,
+.clp-dlg input:focus-visible, .clp-check:focus-visible { outline: 2px solid var(--brand-2); outline-offset: 1px; }
+.clp-dlg button:disabled { cursor: default; opacity: .6; }
+.clp-dlg[aria-busy="true"] .clp-body { opacity: .7; }
+
+@media (max-width: 1150px) {
+  .clp-dlg { width: 96vw; max-width: 96vw; }
+  .clp-t th, .clp-t td { padding-inline: 6px; }
+  .clp-c-files { width: 180px; }
+  .clp-c-desc { min-width: 160px; }
+  .clp-c-time { white-space: normal; }
+}
+
+.clp-dlg table {width:100%;table-layout:fixed}
+.clp-dlg th:nth-child(1){width:96px}
+.clp-dlg th:nth-child(2){width:108px}
+.clp-dlg th:nth-child(3){width:154px}
+.clp-dlg td.clp-c-user,.clp-dlg td.clp-c-desc,.clp-dlg td.clp-c-files{white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+.clp-dlg td.clp-c-desc{line-height:1.5}
+@media(max-width:850px){.clp-dlg th:nth-child(2){width:88px}.clp-dlg th:nth-child(3){width:95px}.clp-dlg th:nth-child(5){width:156px}}

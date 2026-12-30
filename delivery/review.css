@@ -1,0 +1,49 @@
+.nu-review, .nu-pickbar, .nu-fallback {
+  color: #183332;
+  font: 14px/1.5 Inter, "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  letter-spacing: normal;
+}
+.nu-review {
+  box-sizing: border-box;
+  width: min(470px, calc(100vw - 36px));
+  max-height: min(80vh, 720px);
+  margin: auto;
+  padding: 22px;
+  border: 1px solid #c4d4cf;
+  border-radius: 15px;
+  background: #fffefa;
+  box-shadow: 0 14px 70px #172c2945;
+}
+.nu-review::backdrop { background: #15262455; }
+.nu-review header, .nu-review footer {
+  position: static; display: flex; align-items: center; gap: 10px;
+  padding: 0; margin: 0; background: transparent; border: 0; height: auto;
+}
+.nu-review header { justify-content: space-between; margin-bottom: 20px; }
+.nu-review footer { justify-content: flex-end; flex-wrap: wrap; margin-top: 16px; }
+.nu-review h2 { font-size: 20px; margin: 0; }
+.nu-review article { margin: 8px 0; padding: 12px; background: #f1f5f2; border-radius: 8px; }
+.nu-review article p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.nu-review article small { display: block; color: #526860; }
+.nu-review article button { margin-top: 6px; }
+.nu-review textarea {
+  box-sizing: border-box; width: 100%; min-height: 110px; margin-top: 10px; padding: 10px;
+  border: 1px solid #849b94; border-radius: 7px; resize: vertical; color: #142c28; background: white; font: inherit;
+}
+.nu-review button, .nu-pickbar button, .nu-fallback {
+  padding: 6px 12px; border: 1px solid #abbcb6; border-radius: 7px;
+  color: #173a32; background: #fffefa; font: inherit; cursor: pointer;
+}
+.nu-review .nu-primary, .nu-fallback { background: #136655; color: white; border-color: #136655; }
+.nu-review [data-status] { color: #286b5e; margin: 8px 0; }
+.nu-review [data-status]:empty { display: none; }
+.nu-pickbar, .nu-fallback {
+  position: fixed; bottom: 18px; right: 18px; z-index: 2147483645;
+}
+.nu-pickbar { display: flex; align-items: center; gap: 14px; background: #184639; color: white; padding: 8px 12px; border-radius: 10px; }
+.nu-outline {
+  box-sizing: border-box; position: fixed; z-index: 2147483644; pointer-events: none;
+  border: 2px solid #08775e; border-radius: 4px; background: #0c91651a;
+}
+.nu-pickbar[hidden], .nu-outline[hidden] { display: none; }
+.nu-picking, .nu-picking :is(button, a, [data-note]) { cursor: crosshair; }

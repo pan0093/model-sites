@@ -1,0 +1,125 @@
+:root{--new-ink:#653ba1;--new-fill:#f1e9ff;--new-line:#dbcaef}
+:root[data-theme="warm"]{--new-ink:#803974;--new-fill:#f7e8f4;--new-line:#e6c4df}
+:root[data-theme="deep"]{--new-ink:#deaefb;--new-fill:#3c304c;--new-line:#635274}
+.new-text,.way.new-text,#configDialog .new-text small{
+  background:var(--new-fill);color:var(--new-ink);border-radius:4px;overflow-wrap:anywhere;
+  font-weight:600;white-space:normal
+}
+.new-text{padding:2px 5px}
+.cfg-add{border:1px solid var(--new-line);border-radius:5px;color:var(--ink);font-size:12px}
+.cfg-text-head,.cfg-text-group summary{padding:7px 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cfg-text-head{background:var(--new-fill);color:var(--new-ink);justify-content:space-between}
+.cfg-text-head .btn{border-color:var(--new-line);color:var(--new-ink)}
+.cfg-text-group{border-top:1px solid var(--line-2)}
+.cfg-text-group summary{cursor:pointer;list-style:none}
+.cfg-text-group summary::before{content:'▸';color:var(--ink-2)}
+.cfg-text-group[open] summary::before{content:'▾'}
+.cfg-text-group[open] .cfg-samples{display:none}
+.cfg-samples{color:var(--ink-2);margin-left:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:48%}
+.cfg-text-group>div{display:flex;gap:6px 14px;flex-wrap:wrap;padding:0 10px 10px 26px}
+.cfg-text-group em{font-style:normal;color:var(--warn)}
+#textDialog{
+  color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:0;
+  width:min(680px,95vw);max-height:88vh;box-shadow:0 16px 56px #10284638;font-size:13px;
+}
+#textDialog[open]{display:flex;flex-direction:column}
+#textDialog::backdrop{background:#10284665}
+#textDialog header,#textDialog footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:13px 18px}
+#textDialog header{font-size:16px;justify-content:space-between}
+#textDialog footer{border-top:1px solid var(--line);background:var(--head);justify-content:flex-end}
+#textMessage{margin-right:auto;color:var(--bad);overflow-wrap:anywhere}
+#textTotal,.text-row small{color:var(--ink-2);font-size:12px}
+.text-grid{overflow:auto;overscroll-behavior:contain;padding:0 18px}
+.text-row{display:grid;grid-template-columns:minmax(205px,1.2fr) 1.8fr auto;gap:12px;padding:9px 0;border-top:1px solid var(--line);align-items:center}
+.text-row small{display:block;margin-top:3px}
+.text-row label{overflow-wrap:anywhere}
+#textRows .field{width:100%;min-width:0;color:var(--new-ink);background:var(--new-fill);border-color:var(--new-line)}
+#textRows .field:focus{outline:2px solid var(--brand-2);outline-offset:1px}
+@media(max-width:620px){
+  .text-row{grid-template-columns:1fr auto;gap:6px}
+  .text-row label{grid-column:1/-1}
+  .text-row small{display:inline;margin-left:9px}
+  .cfg-samples{max-width:100%;margin-left:17px}
+}
+.cfg-tabs{display:flex;gap:8px;align-items:center;padding:0 0 4px 12px}
+#configList{font-size:12px;padding:3px 8px;font-variant-numeric:tabular-nums}
+#configList.has-items{background:var(--chip);border-color:var(--brand-2);color:var(--brand-2);font-weight:600}
+.cfg-note{display:block;color:var(--ok);margin-bottom:2px}
+.cfg-vacant{text-align:center;padding:28px 0;color:var(--ink-2)}
+.cfg-listed.cfg-edit .cfg-line{grid-template-columns:1.15fr 38px 1fr 1fr 44px}
+.cfg-listed.cfg-edit .cfg-line:not(.cfg-label)>span:nth-child(4){color:var(--brand-2)}
+.cfg-listed.cfg-held .cfg-line{grid-template-columns:2fr 3fr 44px}
+.cfg-listed.cfg-kept .cfg-line{display:grid;grid-template-columns:1fr 44px}
+.cfg-drop,#configClear{color:var(--ink-2)}
+.cfg-drop:hover,#configClear:hover{color:var(--bad);border-color:var(--bad)}
+@media(max-width:880px){.cfg-tabs{margin-left:auto}}
+.cfg-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap;margin-left:auto}
+#configDialog{
+  color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:0;
+  width:min(880px,95vw);max-height:88vh;box-shadow:0 16px 56px #10284638;font-size:13px;
+}
+#configDialog[open]{display:flex;flex-direction:column}
+#configDialog::backdrop{background:#10284650}
+#configDialog header,#configDialog footer{display:flex;align-items:center;gap:10px;padding:13px 18px;flex-wrap:wrap}
+#configDialog header{border-bottom:1px solid var(--line);justify-content:space-between}
+#configDialog header strong{font-size:16px}
+#configDialog footer{border-top:1px solid var(--line);background:var(--head);justify-content:flex-end}
+#configTarget,#configHint,#configDialog small,.cfg-empty{font-size:12px;color:var(--ink-2)}
+#configHint{margin-right:auto;overflow-wrap:anywhere}
+#configBody{overflow:auto;min-height:54px;overscroll-behavior:contain;padding:14px 18px}
+.cfg-counts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.cfg-counts span{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--head);border-radius:5px;padding:8px 13px}
+.cfg-counts b{font-size:18px;font-variant-numeric:tabular-nums}
+.cfg-counts span:nth-child(2){background:var(--chip);color:var(--brand-2)}
+.cfg-counts span:nth-child(3) b,.cfg-held summary{color:var(--warn)}
+.cfg-add{margin:10px 0}
+.cfg-group{border:1px solid var(--line);border-radius:5px;overflow:clip;margin-top:8px}
+.cfg-group summary{background:var(--head);padding:8px 10px;cursor:pointer;font-weight:600}
+.cfg-line{display:grid;grid-template-columns:2fr 3fr;gap:10px;padding:7px 10px;align-items:center;border-top:1px solid var(--line-2);overflow-wrap:anywhere}
+.cfg-line:hover{background:var(--head)}
+.cfg-manual-head{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:var(--head)}
+.cfg-manual-head b,.cfg-manual label.cfg-line>span:last-child{color:var(--new-ink)}
+.cfg-manual label{cursor:pointer}
+.cfg-manual-head label,.cfg-choice{display:flex;align-items:center;gap:7px}
+.cfg-manual input{margin:0;accent-color:var(--brand-2);flex:none}
+.cfg-manual .cfg-line{grid-template-columns:1.2fr 1fr 1fr}
+.cfg-manual .cfg-label>span:first-child{padding-left:20px}
+.cfg-manual label:has(input:checked){background:var(--new-fill)}
+.cfg-manual label:focus-within{outline:2px solid var(--brand-2);outline-offset:-2px}
+.cfg-export .cfg-manual-head b,#configDialog small.cfg-export-tag{color:var(--warn)}
+.cfg-export .cfg-manual-head b span{margin-left:6px;font-size:12px}
+.cfg-export label.cfg-line>span:last-child{color:var(--brand-2)}
+.cfg-export label:has(input:checked){background:var(--chip)}
+.cfg-export-note{padding:9px 12px;border-left:3px solid var(--warn);background:var(--head);line-height:1.6;color:var(--ink)}
+.cfg-export .cfg-choice small{line-height:1.55}
+.cfg-sheet{display:block}
+.cfg-edit .cfg-line{grid-template-columns:1.15fr 38px 1fr 1fr}
+.cfg-edit .cfg-line>span:last-child{color:var(--brand-2)}
+.cfg-line.cfg-label{background:var(--panel);position:sticky;top:-14px;color:var(--ink-2);font-size:12px}
+.cfg-remove,#configProgress[data-status=error]{color:var(--bad)}
+.cfg-kept>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.cfg-kept .cfg-line{display:block}
+.cfg-clipboard{display:block;box-sizing:border-box;width:100%;height:105px}
+#configNotice{display:flex;gap:8px;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:6px;box-shadow:0 4px 22px #00142833;position:fixed;right:14px;bottom:18px;max-width:calc(100vw - 28px);padding:9px;z-index:90}
+#configNoticeOpen{white-space:normal;text-align:left;color:var(--ok);font-weight:600}
+#configNotice[data-status=error]{border-left-color:var(--bad)}
+#configNotice[data-status=error] #configNoticeOpen{color:var(--bad)}
+@media(max-width:650px){
+  .cfg-phases{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:8px}
+  .cfg-meta{column-gap:10px}
+  .cfg-step b{font-size:14px}
+  #configDialog footer{padding:10px}
+}
+#configProgress[data-status=done]{color:var(--ok)}
+#configProgress[data-status=running]{color:var(--brand-2)}
+@media(max-width:650px){
+  .cfg-counts{grid-template-columns:1fr 1fr}
+  #configBody{padding:10px}
+  .cfg-edit .cfg-line{grid-template-columns:1fr 32px 1fr 1fr;gap:4px;padding:6px;font-size:12px}
+  #configDialog small{font-size:11px}
+  #configHint{flex-basis:100%}
+}
+
+.cfg-listed.cfg-pending .cfg-line{grid-template-columns:2fr 3fr 44px}
+.cfg-counts .cfg-purple,.cfg-pending summary{color:var(--new-ink);background:var(--new-fill)}
+@media(min-width:700px){.cfg-counts.with-texts{grid-template-columns:repeat(5,1fr)}}

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="cool">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>资源投放管理 · Partopia 数值网页</title>
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="table-columns.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="cl-picker.css">
+<link rel="stylesheet" href="config-center.css">
+<link rel="stylesheet" href="configure.css">
+<link rel="stylesheet" href="way-picker.css">
+<link rel="stylesheet" href="filters.css">
+<link rel="stylesheet" href="cycles-tab.css">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'"><script src="./viewer.js"></script></head>
+<body data-manage="0">
+
+<header class="appbar">
+  <div class="appbar-id">
+    <span class="logo">Partopia</span>
+    <span class="site">数值工作台</span>
+    <span class="sep">/</span>
+    <strong class="mod">资源投放管理</strong>
+  </div>
+  <div class="appbar-tags">
+    <label class="branch-picker" data-note="检查分支">
+      <select id="target" aria-label="检查分支" title="检查分支" autocomplete="off" disabled><option>读取分支…</option></select>
+    </label>
+    <span class="tag" id="historyTag" hidden>历史版本</span>
+  </div>
+  <div class="appbar-ops">
+    <div class="themeswitch" role="group" aria-label="配色">
+      <button type="button" data-theme-set="cool" class="on">清冷蓝</button>
+      <button type="button" data-theme-set="warm">暖纸青</button>
+      <button type="button" data-theme-set="deep">深海灰</button>
+    </div>
+    <details class="display-options" id="views"><summary>管理视图</summary>
+        <div><label><input type="checkbox" id="manageToggle"> 资源 ID 与同步日志</label>
+        <label><input type="checkbox" id="showStats" checked> 汇总统计</label>
+        <label><input type="checkbox" id="showReason" checked> 核查原因</label>
+        <button type="button" class="btn" id="restoreView">恢复默认视图</button></div></details>
+    <button type="button" class="btn btn-ghost" data-open-review>标注</button>
+    <button class="btn btn-ghost" id="versions">历史</button><button class="btn btn-ghost" id="reload">刷新</button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" data-note="页签区域：资源核查 / 投放看板" hidden>
+  <button type="button" role="tab" class="tab on" data-tab="check">资源核查</button>
+  <button type="button" role="tab" class="tab" data-tab="board">投放看板</button>
+  <button type="button" role="tab" class="tab" data-tab="cycles" id="cyclesTab" hidden>资源循环</button>
+  <div class="tabs-meta"><span id="tabMeta"></span></div>
+  <div class="cfg-tabs">
+    <button id="deliverySync" type="button" class="btn" aria-haspopup="dialog">飞书同步</button>
+    <button id="configProgress" type="button" class="btn btn-xs" hidden></button>
+    <a href="furniture.html" class="btn" data-note="家具特殊需求核查">家具专项</a>
+    <button id="configTasks" type="button" class="btn">配置任务</button>
+    <button id="configList" type="button" class="btn" disabled>配置清单（0）</button>
+  </div>
+</nav>
+
+<div role="alert" id="notice" hidden></div>
+<section id="branchEmpty" role="status" hidden>
+  <h2></h2>
+  <p></p>
+  <a class="btn" href="./">返回当前核查分支</a>
+</section>
+<dialog id="syncStatus" aria-labelledby="syncTitle">
+  <header><strong id="syncTitle">本人提交后的飞书同步</strong><button type="button" class="btn" id="syncClose" autofocus>关闭</button></header>
+  <div id="syncResult" aria-live="polite"></div>
+  <div id="syncFeedback" role="status"></div>
+  <footer id="syncActions" hidden><span>只清除勾选项，保留记录，不改飞书。</span><button id="syncClear" type="button" class="btn" disabled>清除已选（0）</button></footer>
+</dialog>
+<dialog id="history"><header><b>版本历史</b><button class="btn" id="closeHistory">关闭</button></header><div id="historyList"></div></dialog>
+<dialog id="wayRules" aria-labelledby="wayRulesTitle" aria-describedby="wayRulesIntro">
+  <header>
+    <strong id="wayRulesTitle">获取途径文案规则</strong>
+    <button type="button" id="closeWayRules" class="btn" autofocus>关闭</button>
+  </header>
+  <div class="rules-body" tabindex="0" role="region" aria-label="文案规则正文">
+    <p id="wayRulesIntro"><b>逐条判断玩家能否获得。</b>确定拿不到的途径不写，其他有效来源照写。证据不足时保留原值待核。</p>
+    <dl>
+      <div>
+        <dt>任务奖励 <code>133</code></dt>
+        <dd><b>先看管理表。</b>物件或服装的「投放方式」标了「任务流程」或「玩法奖励」，就配 <code>133</code>。即使通过邮件发放也照配。</dd>
+        <dd><b>没标时看实际奖励。</b>任务独占的直接奖励、线性任务的正式奖励写 <code>133</code>。邮件附件、萌友建造赠品、随赠添头不写。</dd>
+        <dd class="rules-example">蓝色星月睡衣有「任务流程」，邮件发放也保留 <code>133</code>。普通鱼饵是教学添头，不写。金牌警官制服上衣的任务已关闭，只写警察 7 级奖励 <code>146</code>。</dd>
+      </div>
+      <div>
+        <dt>萌友与自选包</dt>
+        <dd>好感度奖励只给已开放的来源配 <code>131</code>。萌友未开放招募，或前置任务卡住等级时，这条来源只供核查。</dd>
+        <dd>萌友每日赠食不写 <code>131</code>，烹饪和独立好感度奖励照写。包内物品不继承自选包途径。</dd>
+      </div>
+      <div>
+        <dt>种植与分解</dt>
+        <dd>自己种植写 <code>211</code>，帮别人收获巨大作物写 <code>213</code>，两者都有就都写。萌友代种、分解巨大作物不单列。</dd>
+        <dd class="rules-example">巨型小麦分解出的小麦归入种植 <code>211</code>。分解羊毛团的实际掉落保留 <code>281</code>。</dd>
+      </div>
+      <div>
+        <dt>创角与展示</dt>
+        <dd>仅创角可得的服装和自选袋用 <code>999</code> 占位，有其他入口就写实际途径。非卖品仅展示时保留已有 <code>999</code>，空白不补。停用 <code>107</code> 和 <code>241</code>。</dd>
+      </div>
+      <div>
+        <dt>钓鱼与职业</dt>
+        <dd>池塘钓点 <code>235</code>，海钓区 <code>236</code>。职业线按发奖职业区分，偶像用 <code>142</code>，警察用 <code>146</code>。</dd>
+      </div>
+    </dl>
+  </div>
+  <footer>只使用<a href="#local" data-local target="_blank" rel="noopener noreferrer">途径整合表 ↗</a>中允许的途径。资源列仅作示例，新增或有歧义时先确认。</footer>
+</dialog>
+<main id="main" hidden>
+
+  <section class="page on" data-page="check" data-note="页签区域：资源核查">
+
+    <div class="sourcebar"><div id="picker"></div><span id="sourceInfo"></span><span id="missingDelivery" class="p-warn" hidden></span>
+    <span class="spacer"></span><details id="issuePanel"><summary id="issueTitle"></summary><div id="issueList"></div></details></div>
+    <div class="statrow" id="statRow" data-note="子块：状态统计（可点筛选）"></div>
+
+    <div class="toolbar" data-note="子块：检索与筛选">
+      <div class="df-line df-top">
+      <input type="search" id="kw" aria-label="搜索资源" class="field" placeholder="资源名 / ID / 途径 / 萌友">
+      <span class="df-main"></span>
+      <select id="statusFilter" aria-label="投放状态" class="field field-sm"></select>
+      <select id="gapFilter" aria-label="配置差异" class="field field-sm">
+        <option value="all">配置差异：全部</option>
+        <option value="gap">仅有差异</option>
+        <option value="same">仅无差异</option>
+        <option value="newText">需新增文本</option>
+        <option value="hold">保留原值</option>
+        <option value="repeat">重复编号</option>
+        <option value="asset">不适用</option>
+      </select>
+      <span class="df-expand"></span>
+      <span class="spacer"></span>
+      </div>
+      <div class="df-match">
+      <span class="counter" id="rowCount" aria-live="polite"></span>
+      <button type="button" class="btn" id="resetFilters">重置筛选</button>
+      </div>
+      <div class="df-line df-other">
+      <select id="companionKind" aria-label="萌友途径" class="field field-sm" hidden></select>
+      <select id="traceFilter" aria-label="引用反查" class="field field-sm" hidden></select>
+      <label class="chk-inline"><input type="checkbox" id="onlyReviewed"><span>仅看已人工核查</span></label>
+      <span class="spacer"></span>
+      <div class="cfg-actions">
+      <button type="button" class="btn" id="showWayRules" aria-haspopup="dialog" aria-controls="wayRules">文案规则</button>
+      <button type="button" class="btn" id="exportRows">导出</button>
+      <button id="configureWays" type="button" class="btn" disabled>开始配置获取途径</button>
+      <button id="generateList" type="button" class="btn btn-primary" disabled>一键生成配置清单</button></div>
+      </div>
+      <div class="df-secondary" hidden></div>
+      <div class="df-tray" hidden></div>
+    </div>
+
+    <section id="companionPanel" data-note="萌友奖励分途径核查" hidden>
+      <div id="companionCounts"></div>
+      <div id="companionEvents"></div>
+    </section>
+    <div id="pageCheck" class="pager"></div>
+    <div class="bulkbar" id="bulkBar" data-note="子块：批量核查">
+      <span class="bulk-n">已选 <b id="selCount">0</b> 项</span>
+      <span class="p-warn" id="outsideFilter" hidden></span>
+      <button type="button" class="btn btn-primary" id="bulkActual" hidden>批量应用实际途径</button>
+      <button type="button" class="btn btn-primary" data-bulk="投放">批量标为投放</button>
+      <button type="button" class="btn" data-bulk="不投放">批量标为不投放</button>
+      <button type="button" class="btn" data-bulk="待核查">批量标为待核查</button>
+      <button type="button" class="btn btn-ghost" id="bulkRevoke">撤回人工记录</button>
+      <button type="button" class="btn btn-ghost" id="selClear">取消选择</button>
+    </div>
+
+    <div class="panel" data-note="子块：资源核查表">
+      <table id="table-check" data-working-table class="wt">
+        <thead>
+          <tr>
+            <th class="col-chk"><input type="checkbox" id="selAll" aria-label="全选"></th>
+            <th class="col-id only-manage">ID</th>
+            <th>资源名</th>
+            <th>类型</th>
+            <th>实际途径</th>
+            <th title="CollectWays">当前配置途径</th>
+            <th>管理表规划</th>
+            <th>三方核查</th>
+            <th>投放状态</th>
+            <th>配置差异</th><th>建议</th>
+            <th class="reason-col">原因</th>
+            <th>人工记录</th>
+            <th class="col-act">操作</th>
+          </tr>
+        </thead>
+        <tbody id="checkBody"></tbody>
+      </table>
+      <p class="empty" id="checkEmpty" hidden>没有符合条件的资源。</p>
+    </div>
+  </section>
+
+  <section class="page" data-page="board" data-note="页签区域：投放看板">
+
+    <div class="syncwrap" data-note="子块：同步控制">
+      <div class="syncline">
+        <button type="button" class="btn btn-primary" id="syncBtn">一键同步已明确资源</button>
+        <span class="sync-meta" id="syncMeta"></span>
+        <span class="spacer"></span>
+        <span class="counter" id="boardCount"></span>
+      </div>
+      <details id="changes"><summary id="diffSummary"></summary><div class="syncdiff" id="syncDiff"></div></details>
+    </div>
+
+    <div class="statrow statrow-sm" id="boardStat" data-note="子块：看板状态统计"></div>
+
+    <div class="toolbar" data-note="子块：看板视图与筛选">
+      <div class="df-line">
+      <div class="subtabs" role="group">
+        <button type="button" class="subtab on" data-sub="detail">资源明细</button>
+        <button type="button" class="subtab" data-sub="type">按类型</button>
+        <button type="button" class="subtab" data-sub="way">按途径</button>
+      </div>
+      <div class="df-board-fields">
+      <input type="search" id="boardKw" aria-label="搜索看板" class="field" placeholder="资源名 / ID / 途径 / 萌友">
+      <span class="df-main"></span>
+      <select id="boardState" aria-label="配置状态" class="field field-sm">
+        <option value="all">全部配置状态</option>
+        <option value="已完成">已完成</option>
+        <option value="待补充">待补充</option>
+        <option value="待修正">待修正</option>
+        <option value="仅记录">仅记录</option>
+      </select>
+      <span class="df-expand"></span>
+      </div>
+      <span class="spacer"></span>
+      <button type="button" class="btn" id="boardClear" hidden>清除定位</button>
+      <button type="button" class="btn" id="resetBoard">重置筛选</button>
+      <button id="boardConfigure" type="button" class="btn" disabled>开始配置获取途径</button>
+      <button id="boardGenerate" type="button" class="btn btn-primary" disabled>一键生成配置清单</button>
+      </div>
+      <div class="df-secondary" hidden></div>
+      <div class="df-tray" hidden></div>
+    </div>
+
+    <div id="pageBoard" class="pager"></div>
+    <div class="panel" data-sub-panel="detail" data-note="子块：看板资源明细">
+      <table id="table-board-detail" data-working-table class="wt">
+        <thead>
+          <tr>
+            <th class="col-id only-manage">ID</th>
+            <th>资源名</th>
+            <th>类型</th>
+            <th>投放途径</th>
+            <th>同步时配置</th>
+            <th>缺少</th>
+            <th>多余/错配</th>
+            <th>配置状态</th>
+            <th>同步时计划</th>
+          </tr>
+        </thead>
+        <tbody id="boardBody"></tbody>
+      </table>
+      <p class="empty" id="boardEmpty" hidden>暂无匹配资源</p>
+    </div>
+
+    <div class="panel" data-sub-panel="type" hidden data-note="子块：按类型汇总">
+      <table id="table-board-type" data-working-table class="wt">
+        <thead><tr><th>类型</th><th>资源数</th><th>已完成</th><th>待补充</th><th>待修正</th><th>覆盖途径数</th><th class="col-act">操作</th></tr></thead>
+        <tbody id="typeBody"></tbody>
+      </table>
+    </div>
+
+    <div class="panel" data-sub-panel="way" hidden data-note="子块：按途径汇总">
+      <table id="table-board-way" data-working-table class="wt">
+        <thead><tr><th>获取途径</th><th>资源数</th><th>已落配置</th><th>未配置</th><th>涉及类型</th><th class="col-act">操作</th></tr></thead>
+        <tbody id="wayBody"></tbody>
+      </table>
+    </div>
+
+    <div class="panel panel-log only-manage" data-note="子块：同步日志（管理视图）">
+      <div class="panel-h">同步日志</div>
+      <ol class="log" id="syncLog"></ol>
+    </div>
+  </section>
+  <section class="page" data-page="cycles" data-note="资源循环">
+    <div id="cycleNotice" hidden></div>
+    <iframe id="cycleFrame" title="资源循环核查" hidden></iframe>
+  </section>
+</main>
+
+<aside class="drawer" id="drawer" hidden data-note="子块：人工核查抽屉">
+  <div class="drawer-h">
+    <strong id="drawerTitle">人工核查</strong>
+    <button type="button" class="btn btn-ghost" id="drawerClose">关闭</button>
+  </div>
+  <div class="drawer-b">
+    <section id="dwActualPreview" hidden>
+      <div id="dwActualCount" aria-live="polite"></div>
+      <div id="dwActualList"></div>
+      <div id="dwActualSkip"></div>
+    </section>
+    <div id="dwRegular">
+    <div class="dw-target" id="drawerTarget"></div>
+    <button class="btn" type="button" id="dwUseActual" hidden>批量应用实际途径</button>
+    <label class="fl">核查结论</label>
+    <div class="segs" id="dwVerdict">
+      <button type="button" data-v="投放">投放</button>
+      <button type="button" data-v="不投放">不投放</button>
+      <button type="button" data-v="待核查">待核查</button>
+    </div>
+    <section id="wayPicker" aria-label="指定途径">
+      <div class="wp-head">
+        <label for="dwWaySearch">指定途径 <span id="dwWayCount"></span></label>
+        <button class="btn btn-xs" type="button" id="dwClearWays">清空</button>
+      </div>
+      <div id="dwWays" aria-live="polite"></div>
+      <div class="wp-bar" id="dwSearchBar">
+        <input type="search" class="field" id="dwWaySearch" placeholder="搜索途径 / ID" autocomplete="off">
+        <button class="btn" type="button" id="dwNewWay">＋ 新建途径</button>
+      </div>
+      <div class="wp-bar" id="dwCreateBar" hidden>
+        <input class="field" id="dwNewName" placeholder="新途径名称" aria-label="新途径名称" maxlength="100" autocomplete="off">
+        <button class="btn btn-primary" type="button" id="dwAddWay">添加</button>
+        <button class="btn" type="button" id="dwCancelWay">取消</button>
+      </div>
+      <span id="dwWayError" role="alert" hidden></span>
+      <div id="dwOptions" role="group" aria-label="已有途径"></div>
+    </section>
+    <label class="fl" for="dwNote">备注</label>
+    <textarea id="dwNote" class="field" rows="3" placeholder="核查依据、后续动作"></textarea>
+    </div>
+    <p id="dwError" role="alert" hidden></p>
+  </div>
+  <div class="drawer-f"><button id="rebase" class="btn" hidden>重读并保留草稿</button>
+    <button type="button" class="btn btn-primary" id="dwSave">保存人工记录</button>
+    <button type="button" class="btn" id="dwRevoke">撤回</button>
+  </div>
+</aside>
+<div class="mask" id="mask" hidden></div>
+<div role="status" class="toast" id="toast" hidden></div>
+
+<script src="cl-picker.js"></script>
+<script src="review.js"></script>
+<script src="table-columns.js"></script>
+<aside id="configNotice" role="status" hidden>
+  <button class="btn btn-ghost" id="configNoticeOpen" type="button"></button>
+  <button class="btn btn-xs" id="configDismiss" type="button" aria-label="关闭配置提醒">关闭</button>
+</aside>
+<dialog id="configDialog" aria-labelledby="configTitle">
+  <header><strong id="configTitle">配置获取途径</strong><span id="configTarget"></span></header>
+  <div id="configBody"></div>
+  <footer><span id="configHint" role="status"></span>
+    <button class="btn" id="configCopy" type="button" hidden>复制诊断</button>
+    <button class="btn" id="configClear" type="button" hidden>清空清单</button>
+    <button class="btn" id="configClose" type="button" autofocus>取消</button>
+    <button class="btn" id="reviewExports" type="button" hidden>选择导出待复核项</button>
+    <button class="btn btn-primary" id="generatedList" type="button" hidden>查看配置清单</button>
+    <button class="btn btn-primary" id="configConfirm" type="button" hidden>进入配置清单</button>
+    <button class="btn btn-primary" id="configRun" type="button" hidden>确认配置并导表</button>
+  </footer>
+</dialog>
+<dialog id="textDialog" aria-labelledby="textTitle">
+  <header><strong id="textTitle">编辑新增途径文本</strong><span id="textTotal"></span></header>
+  <div class="text-grid" id="textRows"></div>
+  <footer><span id="textMessage" role="status"></span>
+    <button class="btn" type="button" id="textCancel" autofocus>取消</button>
+    <button class="btn" type="button" id="textSave">确认文本</button>
+    <button class="btn btn-primary" type="button" id="textJoin" hidden>确认并加入清单</button>
+  </footer>
+</dialog>
+<script src="config-center.js"></script>
+<script src="configure.js"></script>
+<script src="way-picker.js"></script>
+<script src="filters.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

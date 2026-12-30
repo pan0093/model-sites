@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="cool"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>家具专项 · 资源投放管理</title>
+<link rel="stylesheet" href="review.css"><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="table-columns.css"><link rel="stylesheet" href="furniture.css">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'"><script src="./viewer.js"></script></head><body>
+<header class="appbar">
+<div class="appbar-id"><span class="logo">Partopia</span><a href="./?tab=check">资源投放管理</a><span>／</span><strong>家具专项</strong></div>
+<span class="tag tag-ver">weekly · CBT1</span><span id="version"></span>
+<div class="appbar-ops"><button class="btn btn-ghost" data-open-review>标注</button><a class="btn btn-ghost" target="_blank" rel="noopener" href="#local" data-local>家具原表 ↗</a><button class="btn" id="diff">飞书差异</button><button class="btn" id="refresh">检查最新提交</button></div>
+</header>
+<main>
+<div class="strip" id="metrics" data-note="家具供给概览"></div>
+<div id="feedback" role="status"></div>
+<div class="bar">
+<div id="tabs" class="seg"><button data-tab="needs" aria-pressed="true">家具需求</button><button data-tab="jobs">功能组合</button></div>
+<select id="kind" aria-label="需求系统"></select>
+<select id="status" aria-label="核查结论"><option value="">全部结论</option><option>有风险</option><option>待核</option><option>无风险</option><option>候选</option><option>跳过</option><option>规划差异</option></select>
+<input id="query" placeholder="搜名称、条件、商品或货位" type="search" aria-label="搜索">
+<span id="count"></span>
+<span class="space"></span><button class="btn" id="rules">核查规则</button>
+<button class="btn" id="reopen" hidden>查看清单</button><button class="btn" id="manual">调整供给</button><button class="btn btn-primary" id="generate" disabled>生成清单</button>
+</div>
+<div id="task" hidden></div>
+<section id="work" data-note="需求与轮次明细"><div class="grid">
+<table id="needs" data-working-table><thead><tr><th>选</th><th>需求 / 系统</th><th>结论</th><th>北欧轮</th><th>藤编轮</th><th>实际供给</th><th>原因</th></tr></thead><tbody></tbody></table>
+</div><aside id="detail" aria-label="需求证据"></aside></section>
+<div class="foot"><span id="hint"></span><span class="space"></span><button class="btn" id="prev">上一页</button><span id="page"></span><button class="btn" id="next">下一页</button></div>
+<section id="preview" hidden data-note="家具调整清单"></section>
+</main>
+<dialog id="modal"><header><strong id="title"></strong><button class="btn" id="close">关闭</button></header><div id="content"></div><footer id="actions"></footer></dialog>
+<script src="review.js"></script><script src="table-columns.js"></script><script src="furniture.js"></script>
+</body></html>

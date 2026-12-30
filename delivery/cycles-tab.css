@@ -1,0 +1,6 @@
+#cycleFrame{display:block;border:0;width:100%;height:calc(100vh - 155px);min-height:680px;background:#f4f7f9;border-radius:9px}
+#cyclesTab[hidden],#cycleFrame[hidden],#cycleNotice[hidden]{display:none}
+#cycleNotice{margin:16px 0;padding:20px;background:#fff4da;border-radius:8px;color:#70430c}
+.cycleRisk{display:block;margin-top:5px;padding:3px 7px;border:none;background:#ecf0f5;color:#466079;border-radius:5px;font-size:12px;cursor:pointer}
+.cycleRisk[data-level="冲突"]{color:#a52b33;background:#ffebec}.cycleRisk[data-level="疑点"]{color:#8a5000;background:#fff0d7}
+.cycleRisk:hover{text-decoration:underline}
